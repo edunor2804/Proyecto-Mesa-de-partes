@@ -1,0 +1,3 @@
+1001|03/12/2026|74524785|Eduardo Noriega|Egresado|Solicito Certificado de estudios|3
+1002|03/12/2026|43587421|Edward Macalupu|Egresado|Solicito  constancia de notas|3
+1003|03/12/2026|87364798|Nayeli Reyes|Egresada|Solicito emision de titulo|4
