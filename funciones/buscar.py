@@ -1,3 +1,4 @@
+import os
 def buscar_expediente(expedientes):
 
     print("\n==========================================")
@@ -15,6 +16,9 @@ def buscar_expediente(expedientes):
         if exp["codigo"] == codigo:
             encontrado = exp
             break
+    # LIMPIAR TERMINAL ANTES DE MOSTRAR EL CARGO
+    
+    os.system("cls" if os.name == "nt" else "clear")
 
     # MOSTRAR RESULTADO
     if encontrado:
@@ -30,9 +34,11 @@ def buscar_expediente(expedientes):
         print("Condicion            :", encontrado["condicion"])
         print("Tramite              :", encontrado["sumilla"])
         print("Cantidad de folios   :", encontrado["folios"])
-        print("Monto a pagar        : S/ {:.2f}".format(encontrado["tasa"]))
+        print("Monto Pagado        : S/ {:.2f}".format(encontrado["tasa"]))
 
         print("------------------------------------------")
+        input("\nPresione Enter para Regresar al Menú Principal...")
+        os.system("cls" if os.name == "nt" else "clear")
 
     else:
 
@@ -41,3 +47,6 @@ def buscar_expediente(expedientes):
         print("==========================================")
         print("No existe un expediente con el codigo:", codigo)
         print("------------------------------------------")
+
+        input("\nPresione Enter para Regresar al Menú Principal...")
+        os.system("cls" if os.name == "nt" else "clear")
