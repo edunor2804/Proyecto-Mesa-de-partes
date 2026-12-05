@@ -1,5 +1,7 @@
 
 from datetime import datetime
+import os
+
 
 
 # CATALOGO DE TRAMITES Y TASAS 2026
@@ -141,6 +143,19 @@ def registrar_expediente(expedientes):
 
     # SELECCIONAR TRAMITE Y CALCULAR MONTO
     tramite, tasa = seleccionar_tramite()
+    print("Monto a Pagar    : S/ {:.2f}".format(tasa))
+
+    # PREGUNTAR SI REALIZO EL PAGO
+    pago = input("\n¿Realizo el pago? (SI / NO): ").strip().upper()
+
+    if pago == "NO":
+        print("\nAVISO: Debera realizar el pago de S/", f"{tasa:.2f}", "en el Banco de la Nacion")
+        print("al numero de cuenta: 0000000008 antes de registrar su tramite.")
+        return
+
+    elif pago != "SI":
+        print("Error: Respuesta no valida. Escriba SI o NO.")
+        return
 
     # CREAR EXPEDIENTE
     nuevo_expediente = {
@@ -155,6 +170,8 @@ def registrar_expediente(expedientes):
     }
 
     expedientes.append(nuevo_expediente)
+     # LIMPIAR TERMINAL ANTES DE MOSTRAR EL CARGO
+    os.system("cls" if os.name == "nt" else "clear")
 
     # MOSTRAR CARGO DIGITAL
     print("\n==========================================")
@@ -166,9 +183,11 @@ def registrar_expediente(expedientes):
     print("Solicitante      :", nombre, "(" + condicion + ")")
     print("Trámite          :", tramite)
     print("Total folios     :", folios)
-    print("Monto a pagar    : S/ {:.2f}".format(tasa))
+    print("Monto Pagado    : S/ {:.2f}".format(tasa))
 
 
 
 
     print("--------------------------------------------")
+    input("\nPresione Enter para Regresar al Menú Principal...")
+    os.system("cls" if os.name == "nt" else "clear")
