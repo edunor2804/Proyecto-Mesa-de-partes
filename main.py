@@ -1,6 +1,7 @@
 
 from funciones.registrar import registrar_expediente
 from funciones.buscar import buscar_expediente
+from funciones.mostrar import mostrar_expedientes
 from funciones.almacenamiento import (
     cargar_expedientes,
     guardar_expedientes
@@ -48,6 +49,10 @@ while True:
     elif opcion == "2":
 
         buscar_expediente(expedientes)
+
+    elif opcion == "3":
+
+        mostrar_expedientes(expedientes)
 
     elif opcion == "5":
 
