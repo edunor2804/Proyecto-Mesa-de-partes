@@ -1,6 +1,11 @@
+
 import os
 
-ARCHIVO = "datos/expedientes.txt"
+CARPETA = "datos"
+
+os.makedirs(CARPETA, exist_ok=True)
+
+ARCHIVO = os.path.join(CARPETA, "expedientes.txt")
 
 
 # CARGAR EXPEDIENTES
@@ -16,7 +21,7 @@ def cargar_expedientes():
 
                 datos = linea.strip().split("|")
 
-                if len(datos) == 7:
+                if len(datos) == 8:
 
                     expediente = {
                         "codigo": datos[0],
@@ -25,7 +30,8 @@ def cargar_expedientes():
                         "nombre": datos[3],
                         "condicion": datos[4],
                         "sumilla": datos[5],
-                        "folios": int(datos[6])
+                        "folios": int(datos[6]),
+                        "tasa": float(datos[7])
                     }
 
                     expedientes.append(expediente)
@@ -47,7 +53,8 @@ def guardar_expedientes(expedientes):
                 exp["nombre"] + "|" +
                 exp["condicion"] + "|" +
                 exp["sumilla"] + "|" +
-                str(exp["folios"]) + "\n"
+                str(exp["folios"]) + "|" +
+                str(exp["tasa"]) + "\n"
             )
 
             archivo.write(linea)

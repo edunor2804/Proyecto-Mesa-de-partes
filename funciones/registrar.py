@@ -1,89 +1,75 @@
-# from datetime import datetime
-
-
-# def registrar_expediente(expedientes):
-
-#     print("\n===== REGISTRAR EXPEDIENTE =====")
-
-#     # VALIDAR DNI
-#     dni = input("Ingrese DNI: ").strip()
-
-#     if len(dni) != 8 or not dni.isdigit():
-#         print("Error: El DNI debe tener 8 digitos.")
-#         return
-
-#     # VALIDAR NOMBRE
-#     nombre = input("Ingrese nombres y apellidos: ").strip()
-
-#     if nombre == "":
-#         print("Error: El nombre no puede estar vacio.")
-#         return
-
-#     # TIPO DE DOCUMENTO
-#     print("\nTIPO DE DOCUMENTO")
-#     print("1. Solicitud")
-#     print("2. Oficio")
-#     print("3. Carta")
-#     print("4. Reclamo")
-
-#     opcion = input("Seleccione el tipo: ")
-
-#     if opcion == "1":
-#         tipo = "Solicitud"
-#     elif opcion == "2":
-#         tipo = "Oficio"
-#     elif opcion == "3":
-#         tipo = "Carta"
-#     elif opcion == "4":
-#         tipo = "Reclamo"
-#     else:
-#         print("Tipo de documento no valido.")
-#         return
-
-#     # VALIDAR ASUNTO
-#     asunto = input("Ingrese el asunto: ").strip()
-
-#     if asunto == "":
-#         print("El asunto no puede estar vacio.")
-#         return
-
-#     # GENERAR CODIGO AUTOMATICO
-#     mayor = 0
-
-#     for exp in expedientes:
-
-#         numero = int(exp["codigo"][3:])
-
-#         if numero > mayor:
-#             mayor = numero
-
-#     codigo = "EXP" + str(mayor + 1).zfill(4)
-
-#     # CREAR EXPEDIENTE
-#     nuevo_expediente = {
-#         "codigo": codigo,
-#         "dni": dni,
-#         "nombre": nombre,
-#         "tipo": tipo,
-#         "asunto": asunto,
-#         "fecha": datetime.now().strftime("%d/%m/%Y %H:%M"),
-#         "estado": "RECIBIDO"
-#     }
-
-#     expedientes.append(nuevo_expediente)
-
-#     print("\nExpediente registrado correctamente.")
-#     print("Codigo asignado:", codigo)
-
-
-
-
-
-
 
 from datetime import datetime
 
 
+# CATALOGO DE TRAMITES Y TASAS 2026
+TASAS_TRAMITES_2026 = {
+    1: {"concepto": "V° B° y Visación de Sílabos", "costo": 5.00},
+    2: {"concepto": "Copia de Sílabos por Unidad Didáctica", "costo": 6.00},
+    3: {"concepto": "Constancia de Egresado / Estudios / Matrícula", "costo": 20.00},
+    4: {"concepto": "Certificado de estudios por Semestre (Modular)", "costo": 30.00},
+    5: {"concepto": "Certificado de estudios I al VI Modular", "costo": 150.00},
+    6: {"concepto": "Carpeta de Certificación Modular (Completa)", "costo": 120.00},
+    7: {"concepto": "Carpeta de Evaluación EFSRT (Prácticas Módulos I-III)", "costo": 40.00},
+    8: {"concepto": "Derecho de Titulación (Primera Opción)", "costo": 250.00}
+}
+
+
+# SELECCIONAR TRAMITE
+def seleccionar_tramite():
+
+    print("\n" + "=" * 90)
+    print("       SUBMENÚ DE TRÁMITES Y TASAS DE RECAUDACIÓN - EJERCICIO 2026")
+    print('                 IESTP "MANUEL ARÉVALO CÁCERES"')
+    print("=" * 90)
+
+    print(f"{'N°':<4} | {'CONCEPTO DE TRÁMITE':<65} | {'TASA (S/)':>10}")
+    print("-" * 90)
+
+    for num, datos in TASAS_TRAMITES_2026.items():
+        print(f"{num:<4} | {datos['concepto']:<65} | S/ {datos['costo']:>7.2f}")
+
+    print("=" * 90)
+
+    # VALIDAR SELECCION
+    while True:
+        try:
+            opcion = int(input("\nSeleccione el número del trámite (1-8): "))
+
+            if opcion in TASAS_TRAMITES_2026:
+                break
+
+            print("Error: Seleccione un número del 1 al 8.")
+
+        except ValueError:
+            print("Error: Debe ingresar un número válido.")
+
+    tramite = TASAS_TRAMITES_2026[opcion]["concepto"]
+    costo = TASAS_TRAMITES_2026[opcion]["costo"]
+
+    # SOLICITAR CANTIDAD PARA TRAMITES ESPECIFICOS
+    if opcion in [1, 2, 4]:
+
+        while True:
+            try:
+                cantidad = int(input(
+                    f"¿Cuántas unidades/semestres solicita?: "
+                ))
+
+                if cantidad > 0:
+                    costo = costo * cantidad
+                    tramite = tramite + " (Cantidad: " + str(cantidad) + ")"
+                    break
+
+                print("Error: La cantidad debe ser mayor a cero.")
+
+            except ValueError:
+                print("Error: Ingrese un número entero válido.")
+
+    return tramite, costo
+
+
+# REGISTRAR EXPEDIENTE
 def registrar_expediente(expedientes):
 
     print("\n==========================================")
@@ -95,7 +81,8 @@ def registrar_expediente(expedientes):
 
     for exp in expedientes:
 
-        numero = int(exp["codigo"])
+        codigo_anterior = exp["codigo"].replace("EXP", "")
+        numero = int(codigo_anterior)
 
         if numero > mayor:
             mayor = numero
@@ -105,49 +92,42 @@ def registrar_expediente(expedientes):
     # OBTENER FECHA ACTUAL
     fecha = datetime.now().strftime("%d/%m/%Y")
 
-    print("\n-> Codigo de Expediente asignado automaticamente: [", codigo, "]")
+    print("\n-> Código de Expediente asignado automáticamente: [", codigo, "]")
     print("Fecha de registro:", fecha)
 
     # VALIDAR DNI
-    dni = input("Ingrese DNI del solicitante (8 digitos): ").strip()
+    dni = input("Ingrese DNI del solicitante (8 dígitos): ").strip()
 
     if len(dni) != 8 or not dni.isdigit():
-        print("Error: El DNI debe tener 8 digitos.")
+        print("Error: El DNI debe tener 8 dígitos.")
         return
 
-    # VALIDAR NOMBRES Y APELLIDOS
+    # VALIDAR NOMBRE
     nombre = input("Nombres y Apellidos completos: ").strip()
 
     if nombre == "":
-        print("Error: El nombre no puede estar vacio.")
+        print("Error: El nombre no puede estar vacío.")
         return
 
     # VALIDAR CONDICION
-    print("\nCONDICION DEL SOLICITANTE")
+    print("\nCONDICIÓN DEL SOLICITANTE")
     print("1. Estudiante")
-    print("2. Egresado")
-    print("3. Egresada")
+    print("2. Egresada")
+    print("3. Egresado")
 
-    opcion = input("Seleccione su condicion: ")
+    opcion = input("Seleccione su condición: ")
 
     if opcion == "1":
         condicion = "Estudiante"
     elif opcion == "2":
-        condicion = "Egresado"
-    elif opcion == "3":
         condicion = "Egresada"
+    elif opcion == "3":
+        condicion = "Egresado"
     else:
-        print("Condicion no valida.")
+        print("Condición no válida.")
         return
 
-    # VALIDAR SUMILLA
-    sumilla = input("Sumilla / Asunto: ").strip()
-
-    if sumilla == "":
-        print("Error: La sumilla no puede estar vacia.")
-        return
-
-    # VALIDAR CANTIDAD DE FOLIOS
+    # VALIDAR FOLIOS
     try:
         folios = int(input("Cantidad de folios adjuntos: "))
 
@@ -156,8 +136,11 @@ def registrar_expediente(expedientes):
             return
 
     except ValueError:
-        print("Error: Ingrese una cantidad valida de folios.")
+        print("Error: Ingrese una cantidad válida de folios.")
         return
+
+    # SELECCIONAR TRAMITE Y CALCULAR MONTO
+    tramite, tasa = seleccionar_tramite()
 
     # CREAR EXPEDIENTE
     nuevo_expediente = {
@@ -166,22 +149,26 @@ def registrar_expediente(expedientes):
         "dni": dni,
         "nombre": nombre,
         "condicion": condicion,
-        "sumilla": sumilla,
-        "folios": folios
+        "sumilla": tramite,
+        "folios": folios,
+        "tasa": tasa
     }
 
     expedientes.append(nuevo_expediente)
 
     # MOSTRAR CARGO DIGITAL
-    print("\n")
-    print("==========================================")
+    print("\n==========================================")
     print(">>> EXPEDIENTE REGISTRADO SATISFACTORIAMENTE <<<")
     print("==========================================")
 
     print("Cargo Digital N° :", codigo)
     print("Fecha            :", fecha)
     print("Solicitante      :", nombre, "(" + condicion + ")")
-    print("Tramite          :", sumilla)
+    print("Trámite          :", tramite)
     print("Total folios     :", folios)
+    print("Monto a pagar    : S/ {:.2f}".format(tasa))
+
+
+
 
     print("--------------------------------------------")

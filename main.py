@@ -1,5 +1,6 @@
 
 from funciones.registrar import registrar_expediente
+from funciones.buscar import buscar_expediente
 from funciones.almacenamiento import (
     cargar_expedientes,
     guardar_expedientes
@@ -22,7 +23,10 @@ def mostrar_menu():
     print("\n              MENU PRINCIPAL")
     print("------------------------------------------")
     print("  1. Registrar expediente")
-    print("  2. Salir del sistema")
+    print("  2. Buscar expediente por codigo")
+    print("  3. Mostrar todos los expedientes")
+    print("  4. Ordenar expedientes por codigo")
+    print("  5. Salir del sistema")
     print("------------------------------------------")
 
 
@@ -42,6 +46,10 @@ while True:
         print("Datos almacenados correctamente.")
 
     elif opcion == "2":
+
+        buscar_expediente(expedientes)
+
+    elif opcion == "5":
 
         guardar_expedientes(expedientes)
 
