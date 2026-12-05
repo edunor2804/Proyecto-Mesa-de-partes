@@ -184,4 +184,4 @@ def registrar_expediente(expedientes):
     print("Tramite          :", sumilla)
     print("Total folios     :", folios)
 
-    print("------------------------------------------")
+    print("--------------------------------------------")
