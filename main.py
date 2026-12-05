@@ -8,7 +8,6 @@ from funciones.almacenamiento import (
     guardar_expedientes
 )
 
-
 # CARGAR EXPEDIENTES
 expedientes = cargar_expedientes()
 
