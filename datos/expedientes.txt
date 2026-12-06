@@ -1,4 +1,4 @@
-1001|05/12/2026|74142837|eDUARDO NORIEGA|Egresada|Certificado de estudios I al VI Modular|3|150.0
+1004|05/12/2026|12345678|Matias Coronado|Egresada|Copia de Sílabos por Unidad Didáctica (Cantidad: 2)|1|12.0
 1002|05/12/2026|16475829|Edward Macalupu|Egresado|Certificado de estudios por Semestre (Modular) (Cantidad: 2)|2|60.0
 1003|05/12/2026|12345678|Estefano Ascencios|Estudiante|V° B° y Visación de Sílabos (Cantidad: 7)|7|35.0
-1004|05/12/2026|12345678|Matias Coronado|Egresada|Copia de Sílabos por Unidad Didáctica (Cantidad: 2)|1|12.0
+1001|05/12/2026|74142837|eDUARDO NORIEGA|Egresada|Certificado de estudios I al VI Modular|3|150.0
