@@ -55,7 +55,7 @@ def seleccionar_tramite():
         while True:
             try:
                 cantidad = int(input(
-                    f"¿Cuántas unidades/semestres solicita?: "
+                    "¿Cuántas unidades/semestres solicita?: "
                 ))
 
                 if cantidad > 0:
